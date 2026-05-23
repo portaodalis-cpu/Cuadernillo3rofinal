@@ -74,7 +74,7 @@
     @keyframes float{50%{transform:translateY(-12px)}}
     .register{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
     .field{display:grid;gap:6px}
-    label{font-size:12px;font-weight:900;color:var(--muted);text-transform:uppercase}
+    .field label,.upload label{font-size:12px;font-weight:900;color:var(--muted);text-transform:uppercase}
     input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:12px;outline:none}
     textarea{min-height:96px;resize:vertical}
     .actions{display:flex;gap:10px;flex-wrap:wrap}
@@ -90,7 +90,11 @@
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
     .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 10px 28px rgba(15,66,82,.08)}
     .prompt{background:linear-gradient(135deg,rgba(242,161,43,.15),rgba(255,255,255,.0));border-left:5px solid var(--amber)}
-    .choice{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel);cursor:pointer;display:flex;gap:10px;align-items:flex-start;min-height:54px}
+    .choice{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel);cursor:pointer;display:flex;gap:10px;align-items:flex-start;min-height:54px;color:var(--ink);text-transform:none}
+    .choice span:last-child{min-width:0;overflow-wrap:anywhere}
+    .check-choice{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel);cursor:pointer;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;min-height:54px;color:var(--ink);font-weight:800}
+    .check-choice input{width:22px;height:22px;margin:0;accent-color:var(--blue)}
+    .check-choice.selected{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,169,214,.16)}
     .choice.selected{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,169,214,.16)}
     .choice.good{border-color:var(--green);background:rgba(57,168,102,.12)}.choice.bad{border-color:var(--red);background:rgba(217,75,91,.1)}
     .pill{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:9px;background:#e6f4f7;color:#086280;font-weight:900}
@@ -116,7 +120,7 @@
     [data-theme="dark"] .concept-map{background:#0c2029}
     .map-tree{min-width:620px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:center;text-align:center}
     .node{border:2px solid #597987;border-radius:12px;padding:10px;background:var(--panel);font-weight:800;min-height:48px;display:grid;place-items:center}
-    .table-wrap{overflow:auto;border-radius:14px;border:1px solid var(--line)}
+    .table-wrap{overflow:auto;border-radius:14px;border:1px solid var(--line);max-width:100%;-webkit-overflow-scrolling:touch}
     table{border-collapse:collapse;width:100%;min-width:620px;background:var(--panel)}
     th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
     th{background:#e9f6f8;color:#064d66}.danger{color:var(--red);font-weight:900}.pass{color:var(--green);font-weight:900}
@@ -124,6 +128,18 @@
     .lab-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vessel{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:linear-gradient(180deg,#fff,#e8f8fb)}
     [data-theme="dark"] .vessel{background:#102b36}.glass{height:120px;border:4px solid #244d5e;border-top:0;border-radius:0 0 22px 22px;margin:10px auto;width:70px;position:relative;background:linear-gradient(180deg,transparent 20%,rgba(0,169,214,.25) 21%)}
     .beam{position:absolute;left:-22px;right:-22px;top:58%;height:6px;background:#ff2c79;opacity:.2}.vessel.on .beam{opacity:1;box-shadow:0 0 14px #ff2c79}.vessel.colloid.on .glass::after{content:"";position:absolute;inset:18px 16px;border-radius:99px;background:rgba(255,255,255,.56);filter:blur(8px)}
+    .tyndall-scene{position:relative;min-height:260px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#f8fdff,#e9f8fb);overflow:hidden;padding:18px;display:grid;align-items:center}
+    .tyndall-beam{position:absolute;left:58px;right:48px;top:47%;height:24px;background:linear-gradient(90deg,rgba(246,205,77,.18),rgba(246,205,77,.62),rgba(246,205,77,.22));transform:skewY(-4deg);opacity:.45;transition:.25s}
+    .tyndall-scene.on .tyndall-beam{opacity:1;filter:drop-shadow(0 0 16px rgba(246,205,77,.7))}
+    .flashlight{position:absolute;left:16px;top:calc(47% - 15px);width:58px;height:30px;border-radius:8px 18px 18px 8px;background:#263238}
+    .screen{position:absolute;right:18px;top:42px;width:42px;height:176px;border-radius:4px;background:#4a5055}
+    .screen::after{content:"";position:absolute;width:34px;height:54px;border-radius:50%;background:rgba(246,205,77,.36);left:4px;top:58px;opacity:.35}
+    .tyndall-cups{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 56px}
+    .cup-demo{text-align:center;font-weight:900}
+    .cup{height:148px;width:92px;margin:0 auto 8px;border:4px solid #23495a;border-top:6px solid #23495a;border-radius:42% 42% 18px 18px/12px 12px 24px 24px;position:relative;background:linear-gradient(180deg,rgba(255,255,255,.55) 0 22%,rgba(52,183,218,.42) 23% 100%)}
+    .cup.colloid{background:linear-gradient(180deg,rgba(255,255,255,.55) 0 18%,rgba(52,183,218,.50) 19% 100%)}
+    .cup.colloid::after{content:"";position:absolute;inset:24px 18px 10px;border-radius:18px;background:radial-gradient(circle,#ffe36e 0 3px,transparent 4px) 0 0/18px 18px;opacity:.35}
+    .tyndall-scene.on .cup.colloid::before{content:"";position:absolute;left:-28px;right:-28px;top:76px;height:18px;background:rgba(255,228,100,.7);filter:blur(5px)}
     .matrix{display:grid;grid-template-columns:110px repeat(4,1fr);gap:6px;align-items:stretch}.cell{border:1px solid var(--line);border-radius:10px;padding:9px;text-align:center;min-height:46px;background:var(--panel)}
     .cell.toggle{cursor:pointer;font-weight:900}.cell.yes{background:rgba(57,168,102,.16)}.cell.no{background:rgba(217,75,91,.12)}
     .upload{border:2px dashed #a9ced8;border-radius:14px;padding:14px;background:rgba(0,169,214,.05)}
@@ -139,6 +155,20 @@
       .shell{grid-template-columns:1fr;padding:10px}.sidebar{position:relative;top:auto;max-height:none;order:2}.main{order:1}.hero{grid-template-columns:1fr}.hero-art{min-height:280px}
       .register,.grid-2,.grid-3,.lab-row{grid-template-columns:1fr}.topbar-inner{grid-template-columns:auto 1fr auto}.brand span{display:none}.matrix{grid-template-columns:92px repeat(4,minmax(58px,1fr));font-size:12px}.cell{padding:7px}
     }
+    @media(max-width:520px){
+      body{font-size:16px;background:linear-gradient(180deg,#edf8fb,#f8fcfd)}
+      .topbar{padding:8px 8px}.topbar-inner{gap:8px}.logo{width:46px;height:46px;border-radius:14px}.icon-btn{min-width:48px;height:48px;border-radius:16px}
+      .meter-row{font-size:13px}.score-label-text{display:none}.bar{height:11px}
+      .shell{padding:8px;gap:12px}.main{gap:12px}
+      .hero,.module,.final-screen{border-radius:16px}.module-head{padding:16px 14px}.module-body{padding:12px;gap:12px}
+      h1{font-size:34px}h2{font-size:25px}h3{font-size:20px;line-height:1.15}.eyebrow{font-size:11px}
+      .card{padding:14px;border-radius:16px}.choice,.check-choice{padding:14px;min-height:60px;border-radius:16px}.pill{min-width:34px;height:34px}
+      input,textarea,select{font-size:16px;padding:13px;border-radius:14px}textarea{min-height:112px}
+      .table-wrap table{min-width:0;table-layout:fixed}.table-wrap th,.table-wrap td{padding:10px 8px;font-size:14px;word-break:normal;overflow-wrap:anywhere}.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:42%}
+      .tyndall-scene{min-height:230px;padding:12px}.tyndall-cups{gap:10px;margin:0 38px}.cup{width:72px;height:122px}.flashlight{left:10px;width:44px}.screen{right:10px;width:32px;height:148px}
+      .footer-actions{position:relative;padding:12px}.badge{width:100%;justify-content:center}.primary,.secondary{min-height:44px}
+      .sidebar{padding:10px}.nav button{grid-template-columns:32px 1fr auto;padding:10px}.nav .num{width:32px;height:32px}
+    }
     @media print{
       body{background:#fff;color:#111}.topbar,.sidebar,.footer-actions,.no-print{display:none!important}.shell{display:block;max-width:none;padding:0}.main>*:not(.report){display:none!important}.report{display:block!important;font-size:12px}.card{box-shadow:none;break-inside:avoid}.report img{max-width:160px;max-height:120px}
     }
@@ -150,7 +180,7 @@
     <div class="topbar-inner">
       <div class="brand"><div class="logo">Lab</div><span>Sistemas materiales</span></div>
       <div class="global-meter">
-        <div class="meter-row"><span id="progressLabel">Progreso 0%</span><span id="scoreLabel">Código: --</span></div>
+        <div class="meter-row"><span id="progressLabel">Progreso 0%</span><span id="scoreLabel"><span class="score-label-text">Código: </span>--</span></div>
         <div class="bar"><span id="progressBar"></span></div>
       </div>
       <button class="icon-btn" id="themeBtn" title="Modo oscuro">◐</button>
@@ -208,14 +238,15 @@ const DATA = [
   {id:"a8", pts:7, week:"Semana 4", title:"Agua envasada, destilación y cromatografía", tag:"Métodos de separación", comps:["Consumidor crítico","Científica y tecnológica"]},
   {id:"ae", pts:8, week:"Cierre", title:"Evaluación final y metacognición", tag:"Integración de la secuencia", comps:["Todas las competencias"]}
 ];
-const state = JSON.parse(localStorage.getItem("labSistemasState")||"{}");
+const STORAGE_KEY = "labSistemasState_v2";
+const state = JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
 state.profile ||= {name:"",section:"",date:new Date().toISOString().slice(0,10)};
 state.answers ||= {}; state.uploads ||= {}; state.current ||= "a1"; state.sound ||= false; state.theme ||= "light";
 document.documentElement.dataset.theme = state.theme;
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const save = () => { localStorage.setItem("labSistemasState", JSON.stringify(state)); updateProgress(); };
+const save = () => { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateProgress(); };
 const ans = (k,v) => { state.answers[k]=v; save(); };
 const get = (k,d="") => state.answers[k] ?? d;
 const digit = {1:"༡",2:"༢",3:"༣",4:"༤",5:"༥",6:"༦",7:"༧",8:"༨",9:"༩"};
@@ -229,7 +260,7 @@ function pointsFor(id){
   if(id==="a2"){ score += arrayEq(get("a2_filter",[]),["arena","carbon","piedras","gasa"])?3:0; score += textOk("a2_steps")*2 + (get("a2_potable")==="no"?2:0) + textOk("a2_care")*1; }
   if(id==="a3"){ score += mapScore(["heterogeneos","una fase","homogeneos"], get("a3_map",[]),3); score += (arrayEq(get("a3_order",[]),["Captación","Coagulación","Decantación","Filtración","Cloración","Alcalinización","Distribución"])?3:0); score += textOk("a3_chlorine")*2; }
   if(id==="a4"){ score += (get("a4_potable")==="no"?2:0) + selectedCount("a4_flags",["turbidez","cloro","hierro"],3) + textOk("a4_treatment")*2 + textOk("a4_conclusion")*1; }
-  if(id==="a5"){ score += (get("a5_prediction")==="leche_tiza"?2:0) + (get("a5_laser")==="coloide"?2:0) + (get("a5_milk")==="coloide"?2:0) + textOk("a5_tyndall")*2; }
+  if(id==="a5"){ score += (get("a5_prediction")==="leche_tiza"?2:0) + (get("a5_laser")==="coloide"?2:0) + (get("a5_milk")==="coloide"?1:0) + textOk("a5_observation")*1 + textOk("a5_tyndall")*2; }
   if(id==="a6"){ score += (get("a6_antibiotic")==="suspension"?2:0) + selectedCount("a6_class",["jugo:suspension","leche:coloide","agua_sal:solucion"],3) + textOk("a6_sea")*2 + textOk("a6_examples")*1; }
   if(id==="a7"){ score += matrixScore()*4 + textOk("a7_tea")*2 + textOk("a7_model")*2; }
   if(id==="a8"){ score += textOk("a8_label")*2 + (arrayEq(get("a8_distill",[]),["Evaporación","Condensación","Recolección"])?2:0) + textOk("a8_chroma")*2 + textOk("a8_criteria")*1; }
@@ -246,7 +277,7 @@ function updateProgress(){
   const done = DATA.reduce((s,m)=>s+completion(m.id),0)/DATA.length;
   $("#progressBar").style.width = Math.round(done*100)+"%";
   $("#progressLabel").textContent = "Progreso "+Math.round(done*100)+"%";
-  $("#scoreLabel").textContent = "Código: "+codeScore(totalScore());
+  $("#scoreLabel").innerHTML = '<span class="score-label-text">Código: </span>'+codeScore(totalScore());
   $("#studentName").textContent = state.profile.name || "Estudiante sin registrar";
   $("#studentMeta").textContent = [state.profile.section,state.profile.date].filter(Boolean).join(" · ") || "Completa la pantalla inicial";
   renderNav();
@@ -271,22 +302,22 @@ const views = {
 a1:()=>`
 <div class="card prompt"><h3>Situación: paseo cerca del río Ozama</h3><p>El grupo olvidó los galones con agua. Tienen envases vacíos y una muestra de agua con hojas, ramitas y arena. El reto es decidir qué hacer sin confundir agua clara con agua potable.</p></div>
 <div class="grid-2"><div class="card"><h3>Consejos científicos</h3><textarea data-k="a1_advice" placeholder="Escribe al menos dos consejos y pasos concretos.">${get("a1_advice")}</textarea></div>
-<div class="card"><h3>Inspector de muestra</h3>${choices("a1_system",[["si","Sí, porque ocupa un espacio y tiene materia"],["no","No, porque viene del río"]])}${choices("a1_mix",[["homogenea","Mezcla homogénea"],["heterogenea","Mezcla heterogénea con fases visibles"],["pura","Sustancia pura"]])}</div></div>
+<div class="card"><h3>Inspector de muestra</h3><p>Decide y justifica en tu cuaderno digital.</p>${choices("a1_system",[["si","Sí, es un sistema material"],["no","No es un sistema material"]])}${choices("a1_mix",[["homogenea","Mezcla homogénea"],["heterogenea","Mezcla heterogénea"],["pura","Sustancia pura"]])}</div></div>
 <div class="card"><h3>Otro sistema heterogéneo</h3><textarea data-k="a1_example" placeholder="Describe fases, componentes y cómo lo dibujarías.">${get("a1_example")}</textarea>${upload("a1")}</div>`,
 a2:()=>`
 <div class="grid-2"><div class="card"><h3>Simulador táctil de filtro</h3><p>Arrastra o toca una tarjeta y luego una capa. Construye el filtro desde arriba hacia abajo.</p><div class="drag-bank">${dragItems(["arena","carbon","piedras","gasa"])}</div><div class="filter-stack" id="filterStack">${[0,1,2,3].map(i=>`<div class="filter-layer drop-zone" data-drop="a2_filter" data-index="${i}">${(get("a2_filter",[])[i]||"Capa "+(i+1))}</div>`).join("")}</div><div class="water-flow"></div></div>
-<div class="card"><h3>Plan experimental</h3><textarea data-k="a2_steps" placeholder="Pasos, materiales y qué se obtiene en cada etapa.">${get("a2_steps")}</textarea><textarea data-k="a2_care" placeholder="Cuidados durante la filtración.">${get("a2_care")}</textarea>${choices("a2_potable",[["no","El filtrado puede verse limpio, pero no necesariamente es potable"],["si","Si se ve limpio, ya se puede beber"]])}</div></div>${upload("a2")}`,
+<div class="card"><h3>Plan experimental</h3><textarea data-k="a2_steps" placeholder="Pasos, materiales y qué se obtiene en cada etapa.">${get("a2_steps")}</textarea><textarea data-k="a2_care" placeholder="Cuidados durante la filtración.">${get("a2_care")}</textarea><p>Después de filtrar, ¿el líquido ya es potable?</p>${choices("a2_potable",[["si","Sí"],["no","No"]])}</div></div>${upload("a2")}`,
 a3:()=>`
 <div class="card"><h3>Red conceptual interactiva</h3><div class="concept-map"><div class="map-tree"><div></div><div class="node">Sistemas materiales</div><div></div><div class="node">pueden ser</div><div></div><div class="node">pueden ser</div><div class="node drop-zone" data-drop="a3_map" data-index="2">${get("a3_map",[])[2]||"Arrastra: Homogéneos"}</div><div class="node drop-zone" data-drop="a3_map" data-index="1">${get("a3_map",[])[1]||"Arrastra: una fase"}</div><div class="node drop-zone" data-drop="a3_map" data-index="0">${get("a3_map",[])[0]||"Arrastra: Heterogéneos"}</div><div class="node">agua con minerales disueltos</div><div></div><div class="node">agua con arena, hojas y ramitas</div></div></div><div class="drag-bank">${dragItems(["homogeneos","heterogeneos","una fase"])}</div></div>
 <div class="grid-2"><div class="card"><h3>Ordena la potabilización</h3><div class="timeline" data-order="a3_order">${orderCards("a3_order",["Captación","Coagulación","Decantación","Filtración","Cloración","Alcalinización","Distribución"])}</div></div><div class="card"><h3>Cloración y normativa RD</h3><textarea data-k="a3_chlorine" placeholder="Explica desinfección, cloro residual 0.2 a 0.6 mg/l y por qué importa.">${get("a3_chlorine")}</textarea><div class="card prompt">La cloración elimina bacterias nocivas y deja un residual que protege la red de distribución.</div></div></div>`,
 a4:()=>`
-<div class="card"><h3>Inspector científico de potabilidad</h3><div class="table-wrap"><table><tr><th>Parámetro</th><th>Muestra</th><th>Referencia</th><th>Lectura</th></tr>${waterRows()}</table></div></div>
-<div class="grid-2"><div class="card"><h3>Marca parámetros problemáticos</h3>${checks("a4_flags",[["color","Color"],["turbidez","Turbidez"],["cloro","Cloro residual"],["hierro","Hierro"],["nitratos","Nitratos"]])}${choices("a4_potable",[["no","No se considera potable todavía"],["si","Sí, cumple todo lo necesario"]])}</div><div class="card"><h3>Tratamiento y conclusión</h3><textarea data-k="a4_treatment" placeholder="Tratamiento adicional: coagulación, filtración, cloración, control de hierro...">${get("a4_treatment")}</textarea><textarea data-k="a4_conclusion" placeholder="Conclusión fundamentada.">${get("a4_conclusion")}</textarea></div></div>`,
+<div class="card"><h3>Inspector científico de potabilidad</h3><p>Compara la muestra con la referencia. La tabla no marca la respuesta: debes decidir qué parámetros están fuera de lo recomendado o del máximo admisible.</p><div class="table-wrap"><table><tr><th>Parámetro</th><th>Muestra</th><th>Referencia</th></tr>${waterRows()}</table></div></div>
+<div class="grid-2"><div class="card"><h3>Marca parámetros problemáticos</h3>${checks("a4_flags",[["color","Color"],["turbidez","Turbidez"],["cloro","Cloro residual"],["hierro","Hierro"],["nitratos","Nitratos"]])}<p>Conclusión sobre la muestra:</p>${choices("a4_potable",[["si","Puede considerarse potable"],["no","No puede considerarse potable todavía"]])}</div><div class="card"><h3>Tratamiento y conclusión</h3><textarea data-k="a4_treatment" placeholder="Propón el tratamiento adicional necesario sin copiar la tabla.">${get("a4_treatment")}</textarea><textarea data-k="a4_conclusion" placeholder="Escribe tu conclusión fundamentada con evidencias.">${get("a4_conclusion")}</textarea></div></div>`,
 a5:()=>`
 <div class="card prompt"><h3>Seguridad</h3><p>No mires directamente el rayo ni lo apuntes a los ojos. En el laboratorio digital, activa el haz para comparar agua pura, suspensión y leche.</p></div>
-<div class="grid-2"><div class="card"><h3>Predicción</h3>${choices("a5_prediction",[["agua","Solo agua pura"],["leche_tiza","Agua con tiza/fécula y leche"],["todos","Todos por igual"]])}<h3>Resultado observado</h3>${choices("a5_laser",[["solucion","Solución: no muestra el trayecto"],["coloide","Coloides/suspensiones dispersan la luz"],["puro","El agua pura dispersa más"]])}${choices("a5_milk",[["coloide","La leche parece homogénea, pero es coloide"],["solucion","La leche es solución verdadera"]])}</div><div class="card"><h3>Banco de vasos</h3><div class="lab-row">${["Agua pura","Tiza/fécula","Leche"].map((n,i)=>`<div class="vessel ${i?'colloid':''}" data-vessel><strong>${n}</strong><div class="glass"><div class="beam"></div></div><button class="secondary">Luz</button></div>`).join("")}</div><textarea data-k="a5_tyndall" placeholder="Define el efecto Tyndall y qué sistemas lo presentan.">${get("a5_tyndall")}</textarea></div></div>${upload("a5")}`,
+<div class="grid-2"><div class="card"><h3>Predicción</h3><p>Antes de activar el haz, marca dónde crees que se verá mejor el camino de la luz.</p>${choices("a5_prediction",[["agua","Agua pura"],["leche_tiza","Tiza/fécula y leche"],["todos","Todos por igual"]])}<h3>Registro de observación</h3><textarea data-k="a5_observation" placeholder="Describe qué ves en agua, en tiza/fécula y en leche. No basta con marcar: explica la evidencia.">${get("a5_observation")}</textarea><p>Según tu observación, ¿qué sistema dispersa más el haz?</p>${choices("a5_laser",[["solucion","Solución"],["coloide","Coloide o suspensión"],["puro","Agua pura"]])}${choices("a5_milk",[["coloide","La leche se comporta como coloide"],["solucion","La leche se comporta como solución"]])}</div><div class="card"><h3>Simulador Tyndall</h3><div class="tyndall-scene" data-tyndall><div class="tyndall-beam"></div><div class="flashlight"></div><div class="tyndall-cups"><div class="cup-demo"><div class="cup"></div><span>Agua</span></div><div class="cup-demo"><div class="cup colloid"></div><span>Coloidal</span></div></div><div class="screen"></div></div><button class="secondary" data-tyndall-btn>Activar haz</button><textarea data-k="a5_tyndall" placeholder="Define el efecto Tyndall con tus palabras y menciona qué sistemas lo presentan.">${get("a5_tyndall")}</textarea></div></div>${upload("a5")}`,
 a6:()=>`
-<div class="grid-2"><div class="card"><h3>Antibiótico en suspensión</h3><p>El envase dice: “Agitar enérgicamente antes de usar”.</p>${choices("a6_antibiotic",[["suspension","Suspensión: las partículas pueden sedimentar"],["solucion","Solución: todo queda disuelto"],["coloide","Coloide estable sin sedimentación"]])}<textarea data-k="a6_examples" placeholder="Da dos ejemplos heterogéneos con fases y componentes.">${get("a6_examples")}</textarea></div><div class="card"><h3>Clasificación visual</h3>${checks("a6_class",[["jugo:suspension","Jugo con pulpa: suspensión"],["leche:coloide","Leche: coloide"],["agua_sal:solucion","Agua salada: solución"],["aire:suspension","Aire limpio: suspensión"]])}<textarea data-k="a6_sea" placeholder="Explica el polvillo blanco del mar, solución y método para separar componentes.">${get("a6_sea")}</textarea></div></div><div class="card"><h3>Tamaño de partículas</h3><div class="grid-3"><div class="card"><strong>Solución</strong><p>&lt; 1 nm · una fase · no Tyndall</p></div><div class="card"><strong>Coloide</strong><p>1 a 100 nm · dispersa luz · no sedimenta fácil</p></div><div class="card"><strong>Suspensión</strong><p>&gt; 100 nm · puede sedimentar · filtrable</p></div></div></div>`,
+<div class="grid-2"><div class="card"><h3>Antibiótico en suspensión</h3><p>El envase dice: “Agitar enérgicamente antes de usar”. Clasifica y luego explica con tus palabras.</p>${choices("a6_antibiotic",[["solucion","Solución"],["suspension","Suspensión"],["coloide","Coloide"]])}<textarea data-k="a6_examples" placeholder="Justifica tu elección y da dos ejemplos heterogéneos con fases y componentes.">${get("a6_examples")}</textarea></div><div class="card"><h3>Clasificación visual</h3>${checks("a6_class",[["jugo:suspension","Jugo con pulpa"],["leche:coloide","Leche"],["agua_sal:solucion","Agua salada"],["aire:suspension","Aire limpio"]])}<textarea data-k="a6_sea" placeholder="Explica el polvillo blanco del mar, solución y método para separar componentes.">${get("a6_sea")}</textarea></div></div><div class="card"><h3>Banco de conceptos</h3><div class="grid-3"><div class="card"><strong>Solución</strong><p>&lt; 1 nm · una fase · no Tyndall</p></div><div class="card"><strong>Coloide</strong><p>1 a 100 nm · dispersa luz · no sedimenta fácil</p></div><div class="card"><strong>Suspensión</strong><p>&gt; 100 nm · puede sedimentar · filtrable</p></div></div></div>`,
 a7:()=>`
 <div class="card"><h3>Matriz de solubilidad táctil</h3><p>Toca cada casilla para alternar: se disuelve / no se disuelve.</p><div class="matrix">${matrix()}</div></div>
 <div class="grid-2"><div class="card"><h3>Infusión de té</h3><textarea data-k="a7_tea" placeholder="¿Qué se forma al preparar té? ¿Cuántas fases tiene cuando está listo?">${get("a7_tea")}</textarea></div><div class="card"><h3>Modelo cinético corpuscular</h3><textarea data-k="a7_model" placeholder="Explica por qué algunas sustancias se disuelven y otras no.">${get("a7_model")}</textarea>${upload("a7")}</div></div>`,
@@ -296,20 +327,21 @@ ae:()=>`
 <div class="grid-2"><div class="card"><h3>Evaluación individual</h3><p>¿Cuál afirmación es incorrecta?</p>${choices("ae_q1",[["a","Por filtración podemos separar el agua de la sal disuelta"],["b","El agua potable no es agua pura"],["c","Una solución no muestra el haz de luz"]])}<p>El azúcar se disuelve en agua porque:</p>${choices("ae_q2",[["a","Las moléculas se rompen"],["b","Son atraídas por las moléculas de agua"],["c","Pasa a estado líquido"],["d","Se mete dentro de las moléculas de agua"]])}</div><div class="card"><h3>Proceso final</h3><div class="timeline" data-order="ae_order">${orderCards("ae_order",["Filtración","Coagulación-floculación","Desinfección","Sedimentación"])}</div><textarea data-k="ae_meta" placeholder="Vuelve a tus consejos iniciales: ¿qué cambiarías, qué aprendiste, qué aportarías a un compañero?">${get("ae_meta")}</textarea></div></div>${upload("ae")}`
 };
 function choices(k,opts){ return `<div data-choice="${k}">${opts.map(([v,t])=>`<div class="choice ${get(k)===v?"selected":""}" data-val="${v}"><span class="pill">${get(k)===v?"✓":"·"}</span><span>${t}</span></div>`).join("")}</div>`; }
-function checks(k,opts){ const arr=get(k,[]); return `<div data-checks="${k}">${opts.map(([v,t])=>`<label class="choice ${arr.includes(v)?"selected":""}"><input type="checkbox" value="${v}" ${arr.includes(v)?"checked":""}> ${t}</label>`).join("")}</div>`; }
+function checks(k,opts){ const arr=get(k,[]); return `<div data-checks="${k}">${opts.map(([v,t])=>`<div class="check-choice ${arr.includes(v)?"selected":""}" data-check="${v}"><input type="checkbox" value="${v}" ${arr.includes(v)?"checked":""} aria-label="${t}"><span>${t}</span></div>`).join("")}</div>`; }
 function dragItems(items){ return items.map(x=>`<div class="drag-item" data-drag="${x}">${label(x)}</div>`).join(""); }
 function label(x){ return ({carbon:"carbón",homogeneos:"Sistemas homogéneos",heterogeneos:"Sistemas heterogéneos"}[x]||x).replace("_"," "); }
 function orderCards(k,items){ const arr=get(k,items); return arr.map((x,i)=>`<div class="step-card" data-step="${x}"><span class="pill">${i+1}</span><strong>${x}</strong><span style="flex:1"></span><button data-up title="Subir">↑</button><button data-down title="Bajar">↓</button></div>`).join(""); }
-function waterRows(){ const rows=[["Color","3 Pt-Co","≤1 recomendado; máx. 15","Aceptable, no ideal"],["Turbidez","4.2 NTU","≤1 recomendado; máx. 5","Alta frente al recomendado"],["pH","7.2","6.5-8.5","Dentro de rango"],["Cloro residual","0 mg/l","0.2-0.5 mg/l","Insuficiente"],["Cloruros","35 mg/l","~25; máx. 250","No supera máximo"],["Hierro","0.45 mg/l","máx. 0.3","Supera máximo"],["Nitratos","18 mg/l","~25; máx. 50","Dentro de rango"]]; return rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="${/Alta|Insuficiente|Supera/.test(r[3])?'danger':'pass'}">${r[3]}</td></tr>`).join(""); }
+function waterRows(){ const rows=[["Color","3 Pt-Co","≤1 recomendado; máx. 15"],["Turbidez","4.2 NTU","≤1 recomendado; máx. 5"],["pH","7.2","6.5-8.5"],["Cloro residual","0 mg/l","0.2-0.5 mg/l"],["Cloruros","35 mg/l","~25; máx. 250"],["Hierro","0.45 mg/l","máx. 0.3"],["Nitratos","18 mg/l","~25; máx. 50"]]; return rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join(""); }
 function matrix(){ const sol=["Tiza","Azúcar","Grasa","Aceite","Arena"], solv=["Agua","Nafta","Quitaesmalte","Vinagre"], m=get("a7_matrix",{}); let html=`<div class="cell"></div>${solv.map(s=>`<div class="cell"><strong>${s}</strong></div>`).join("")}`; sol.forEach(a=>{ html+=`<div class="cell"><strong>${a}</strong></div>`; solv.forEach(b=>{ const key=a+"|"+b, v=m[key]||""; html+=`<div class="cell toggle ${v}" data-matrix="${key}">${v==="yes"?"✓":v==="no"?"✗":"?"}</div>`; }); }); return html; }
 function upload(id){ const imgs=state.uploads[id]||[]; return `<div class="upload"><label>Adjuntar evidencia, captura o foto de dibujo</label><input type="file" accept="image/*" multiple data-upload="${id}"><div class="previews">${imgs.map(src=>`<img src="${src}" alt="Evidencia adjunta">`).join("")}</div></div>`; }
 function hydrateCommon(id){
   $$("[data-k]").forEach(el=>{ el.oninput=()=>ans(el.dataset.k,el.value); });
   $$("[data-choice]").forEach(w=>w.querySelectorAll(".choice").forEach(c=>c.onclick=()=>{ ans(w.dataset.choice,c.dataset.val); beep(); renderModule(); }));
-  $$("[data-checks]").forEach(w=>w.querySelectorAll("input").forEach(i=>i.onchange=()=>{ ans(w.dataset.checks,[...w.querySelectorAll("input:checked")].map(x=>x.value)); beep(); renderModule(); }));
+  $$("[data-checks]").forEach(w=>w.querySelectorAll(".check-choice").forEach(row=>row.onclick=e=>{ if(e.target.tagName!=="INPUT") row.querySelector("input").checked=!row.querySelector("input").checked; ans(w.dataset.checks,[...w.querySelectorAll("input:checked")].map(x=>x.value)); beep(); renderModule(); }));
   $$("[data-order]").forEach(w=>w.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{ const k=w.dataset.order, card=btn.closest(".step-card"), arr=[...w.querySelectorAll(".step-card")].map(x=>x.dataset.step), i=arr.indexOf(card.dataset.step), j=btn.hasAttribute("data-up")?i-1:i+1; if(j>=0&&j<arr.length){ [arr[i],arr[j]]=[arr[j],arr[i]]; ans(k,arr); renderModule(); }}));
   $$("[data-matrix]").forEach(c=>c.onclick=()=>{ const m=get("a7_matrix",{}), cur=m[c.dataset.matrix]; m[c.dataset.matrix]=cur==="yes"?"no":cur==="no"?"":"yes"; ans("a7_matrix",m); renderModule(); });
   $$("[data-vessel] button").forEach(b=>b.onclick=()=>b.closest("[data-vessel]").classList.toggle("on"));
+  $$("[data-tyndall-btn]").forEach(b=>b.onclick=()=>{ const scene=b.previousElementSibling; scene.classList.toggle("on"); b.textContent=scene.classList.contains("on")?"Apagar haz":"Activar haz"; });
   hydrateDrag();
   $$("[data-upload]").forEach(inp=>inp.onchange=e=>{ const id=e.target.dataset.upload; [...e.target.files].slice(0,4).forEach(file=>{ const r=new FileReader(); r.onload=()=>{ state.uploads[id] ||= []; state.uploads[id].push(r.result); save(); renderModule(); }; r.readAsDataURL(file); }); });
 }
@@ -323,7 +355,7 @@ function showFinal(){
   $("#home").hidden=true; $("#moduleView").hidden=true; $("#finalView").hidden=false; state.current="final"; save();
   const total=totalScore(), pct=Math.round(DATA.reduce((s,m)=>s+completion(m.id),0)/DATA.length*100), deg=Math.round(total/70*360);
   $("#finalView").innerHTML=`<div class="module-head"><div class="eyebrow">Resultados finales</div><h2>Reporte del laboratorio</h2></div><div class="module-body"><div class="grid-2"><div class="card"><div class="score-ring" style="--deg:${deg}deg"><div><span>Código</span><br><strong style="font-size:30px">${codeScore(total)}</strong></div></div><p style="text-align:center">El código representa la puntuación real del instrumento de 70 puntos sin mostrar la nota tradicional.</p></div><div class="card"><h3>Desempeño</h3><p><strong>${pct}%</strong> completado · <strong>${DATA.filter(m=>completion(m.id)>=1).length}/${DATA.length}</strong> actividades completas.</p><div class="chips">${DATA.map(m=>`<span class="chip">${m.title}: ${Math.round(pointsFor(m.id))}/${m.pts}</span>`).join("")}</div><div class="actions" style="margin-top:16px"><button class="primary" id="pdfBtn">Exportar PDF</button><button class="secondary" id="resetBtn">Reiniciar progreso</button></div></div></div></div>`;
-  $("#pdfBtn").onclick=printReport; $("#resetBtn").onclick=()=>{ if(confirm("¿Borrar progreso guardado?")){ localStorage.removeItem("labSistemasState"); location.reload(); } };
+  $("#pdfBtn").onclick=printReport; $("#resetBtn").onclick=()=>{ if(confirm("¿Borrar progreso guardado?")){ localStorage.removeItem(STORAGE_KEY); localStorage.removeItem("labSistemasState"); location.reload(); } };
 }
 function printReport(){
   $("#printReport").innerHTML=`<h1>Reporte - Sistemas hechos por varios materiales</h1><p><strong>Estudiante:</strong> ${state.profile.name} · <strong>Sección:</strong> ${state.profile.section} · <strong>Fecha:</strong> ${state.profile.date}</p><p><strong>Progreso:</strong> ${$("#progressLabel").textContent} · <strong>Código de puntuación:</strong> ${codeScore(totalScore())}</p>${DATA.map(m=>`<div class="card"><h2>${m.title}</h2><p><strong>${m.tag}</strong> · ${Math.round(pointsFor(m.id))}/${m.pts} puntos</p>${moduleKeys(m.id).map(k=>`<p><strong>${k.replace(m.id+"_","")}:</strong> ${escapeHtml(JSON.stringify(state.answers[k]))}</p>`).join("")}${(state.uploads[m.id]||[]).map(src=>`<img src="${src}">`).join("")}</div>`).join("")}`;
